@@ -30,7 +30,7 @@ public class MyStepdefs {
     @When("^I add the two values$")
     public void iAddTheTwoValues() {
         result = calculator.add(value1, value2);
-        System.out.print(result);
+        System.out.print("Result: " + result + "\n");
     }
 
     @Then("^I expect the result (-?\\d+)$")
