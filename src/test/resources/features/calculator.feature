@@ -1,21 +1,27 @@
-@tag
-Feature: Calculator
+Feature: Advanced Calculator Operations
 
-#Scenario: add two numbers
-#  Given Two input values, 1 and 2
-#  When I add the two values
-#  Then I expect the result 3
+  Scenario: Basic Multiplication
+    Given Advanced inputs 6 and 2
+    When I choose the operator "*"
+    Then The advanced result should be 12
 
-  # @mohi
-  # mitooni scenario ha ra joda joda run koni
-  # lazem nist in scenario ro pack koni
-Scenario Outline: add two numbers
-  Given Two input values, <first> and <second>
-  When I add the two values
-  Then I expect the result <result>
+  Scenario Outline: Dynamic Calculator Operations
+    Given Advanced inputs <first> and <second>
+    When I choose the operator "<opt>"
+    Then The advanced result should be <result>
 
-  Examples:
-    | first | second | result |
-    | 1     | 12     | 13     |
-    | -1    | 6      | 5      |
-    | 2     | 2      | 4      |
+    Examples:
+      | first | second | opt | result |
+      | 6     | 2      | * | 12     |
+      | -5    | 4      | * | -20    |
+      | -3    | -3     | * | 9      |
+      | 0     | 8      | * | 0      |
+      | 6     | 2      | /   | 3      |
+      | 12    | -4     | /   | -3     |
+      | -20   | -5     | /   | 4      |
+      | 0     | 5      | /   | 0      |
+      | 6     | 2      | ^   | 36     |
+      | 2     | 5      | ^   | 32     |
+      | -3    | 3      | ^   | -27    |
+      | -3    | 2      | ^   | 9      |
+      | 7     | 0      | ^   | 1      |
